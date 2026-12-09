@@ -482,3 +482,30 @@ dbt model-level docs are auto-published to GitHub Pages by the `docs.yml` workfl
 
 ---
 
+## Roadmap
+
+### Near-term (ready to implement)
+
+| Feature | Notes |
+|---|---|
+| Multi-season historical stats | Run scrapers with multiple `BBR_SEASON` values; `season` column already in place |
+| `fct_player_career_stats` | Aggregate WS/VORP/BPM across seasons from `fct_player_advanced_stats` |
+| Box scores — full season | `uv run python src/scraping/box_scores.py --start 2025-10-01 --end 2026-06-30` |
+
+### Medium-term (needs design)
+
+| Feature | Notes |
+|---|---|
+| Incremental dbt models for box scores | Replace seed approach with `materialized: incremental` + date watermark |
+| Historical box scores (40 years) | ~49,200 game pages; direct PostgreSQL writes required; ~40–60h scrape time |
+| Player similarity clustering | k-means on PER/TS%/BPM/VORP in a Jupyter notebook |
+| Draft value model | Predict career WS from pick number + college via logistic regression |
+
+### Long-term
+
+| Feature | Notes |
+|---|---|
+| NBA Stats API integration | Official API: fewer restrictions, richer play-by-play data |
+| Shot chart data | x/y coordinates not on BBR — NBA Stats API or Second Spectrum |
+| Real-time game updates | Webhook or streaming ingestion during live games |
+| dbt Semantic Layer | Define metrics (PPG, WS/48) once; consume in any BI tool via dbt Cloud |

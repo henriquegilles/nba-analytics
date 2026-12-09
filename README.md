@@ -1,6 +1,6 @@
 # NBA Analytics
 
-[![dbt and dashboard checks](https://github.com/henriquegilles/NBA_Analisys/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquegilles/NBA_Analisys/actions/workflows/ci.yml)
+[![dbt and dashboard checks](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml)
 
 **Which draft pick has the most career Win Shares in the demo?** In the [versioned sample](ci/sample_seeds/draft.csv), **David Robinson** leads with **178.7**. The sample is a subset of Basketball Reference records. 
 
