@@ -1,0 +1,20 @@
+version: 2
+
+unit_tests:
+  - name: distinguish_recent_draft_picks_from_mature_outcomes
+    model: fct_draft_class
+    given:
+      - input: ref('stg_bbr__draft')
+        rows:
+          - {draft_year: 2025, pick: 1, career_seasons: 1, collected_on: '2026-07-01'}
+          - {draft_year: 2020, pick: 2, career_seasons: 2, collected_on: '2023-07-01'}
+          - {draft_year: 2020, pick: 3, career_seasons: 3, collected_on: '2023-06-30'}
+          - {draft_year: 2020, pick: 4, career_seasons: 2, collected_on: null}
+      - input: ref('dim_player')
+        rows: []
+    expect:
+      rows:
+        - {pick: 1, cohort_eligible: false, reached_3_seasons: null}
+        - {pick: 2, cohort_eligible: true, reached_3_seasons: false}
+        - {pick: 3, cohort_eligible: false, reached_3_seasons: true}
+        - {pick: 4, cohort_eligible: null, reached_3_seasons: null}
