@@ -1,4 +1,4 @@
-"""#1 picks drafted 2015-2023: rookie year -> now (average of the two most recent seasons).
+﻿"""#1 picks drafted 2015-2023: rookie year -> now (average of the two most recent seasons).
 
 Usage: python arrow_chart.py LEBRON_CSV DARKO_CSV OUT_DIR BOX_CSV...
 - Season value = mean of LEBRON and DARKO + a 3-point bonus (each three above the league rate counts 3.5 points).
@@ -80,14 +80,10 @@ for i, r in t.iterrows():
     ax.scatter(r.rookie, i, color="white", edgecolor=c, s=60, zorder=3, lw=2)
     if r.has_preview:
         ax.scatter(r.preview, i, marker="*", s=150, color=PURPLE, zorder=4)
-        ax.text(r.preview, i + 0.3, f"2026-27 so far {r.preview:+.1f}", fontsize=6.8, color=PURPLE,
-                fontstyle="italic", ha="center")
     for x, v, bold in [(9.6, r.now, True), (11.4, r.now - r.rookie, True), (12.9, r.off, False), (14.4, r.dfn, False)]:
         ax.text(x, i, f"{v:+.1f}", va="center", ha="right", fontsize=9,
                 color=(GREEN if v > 0 else RED) if bold else "#333333", fontweight="bold" if bold else "normal")
     ax.text(14.9, i, r.seasons.replace(" + ", ", "), va="center", fontsize=6.8, color=GREY)
-    if r.note:
-        ax.text(-4.9, i - 0.38, r.note, fontsize=6.6, color=AMBER, fontstyle="italic")
 n = len(t)
 ax.set_yticks(range(n), [f"{r.name} ({r.year})" for r in t.itertuples()], fontsize=9.5)
 ax.axvline(0, color="#333333", lw=0.9)
