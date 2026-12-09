@@ -6,6 +6,14 @@
 
 ![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
+## How did #1 picks evolve after their rookie year?
+
+Anthony Davis scored 13.5 points per game as a rookie and peaked at 28.1 in his fifth season. Ben Simmons went the other way: 16.9 in his second season, 6.1 by his sixth. Each line is one #1 overall pick from 2010 to 2023, aligned by season in the league instead of calendar year.
+
+![Points per game of #1 overall picks by season since their rookie year](docs/first-picks-evolution.svg)
+
+Data: regular-season box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT). The [chart script](scripts/rookie_chart.py) also writes the [per-season table](docs/first_picks_ppg.csv). Seasons with fewer than 10 games are skipped, so an injury year does not count as a season.
+
 ## When is it fair to evaluate a draft class?
 
 Suppose a rookie has played one season. Counting that pick as a miss would lower the class's three-season success rate before anyone in it had a chance to play three seasons. I include a class in that comparison starting on July 1 of its third year after the draft, using the date the stats were collected. If an older file has no collection date, its picks stay out of the comparison.
