@@ -10,6 +10,8 @@
 
 Each point is one season: the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3. Shooters gain, non-shooters lose. The dashed line shows each player without the bonus. Above the grey line means better than average.
 
+**Why weight threes more?** The modern NBA is built around spacing. A player who does not shoot from three lets his defender leave him and help near the basket, so the rest of the lineup faces crowded driving lanes. A non-shooter can expose his team even on nights when his own numbers look fine. The league has moved in this direction: in these box scores, teams made 6.5 threes per game in 2010-11 and 13.3 in 2025-26. The bonus turns that into a judgment call I state openly, separate from LEBRON and DARKO, so anyone can see its effect against the dashed line.
+
 - **Anthony Edwards** gains the most from the bonus: +4.8 in 2024-25, against +3.5 without it.
 - **Victor Wembanyama** rose every season: +4.4, +5.2, +7.2. **Preview:** after 23 games of 2026-27 he is at +8.3. This covers part of the season and will change.
 - **Ben Simmons** and **Deandre Ayton** lose the most, about 1.2 points a season, because they rarely shoot threes. Simmons goes from +0.9 as a rookie to -1.9 in 2024-25.
