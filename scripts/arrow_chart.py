@@ -73,19 +73,19 @@ for name, year in DRAFT_YEAR.items():
                      note=note))
 t = pd.DataFrame(rows).sort_values("now").reset_index(drop=True)
 
-fig, ax = plt.subplots(figsize=(13, 6.6), dpi=150)
+fig, ax = plt.subplots(figsize=(16, 8.4), dpi=150)
 for i, r in t.iterrows():
     c = GREEN if (r.now > 0 and r.now > r.rookie) else RED
-    ax.annotate("", (r.now, i), (r.rookie, i), arrowprops=dict(arrowstyle="-|>", color=c, lw=2.6, mutation_scale=16))
-    ax.scatter(r.rookie, i, color="white", edgecolor=c, s=60, zorder=3, lw=2)
-    if r.has_preview:
-        ax.scatter(r.preview, i, marker="*", s=150, color=PURPLE, zorder=4)
+    # dumbbell: hollow = rookie year, filled = now; a plain line reads even when the change is tiny
+    ax.plot([r.rookie, r.now], [i, i], color=c, lw=3, solid_capstyle="round", zorder=2)
+    ax.scatter(r.rookie, i, color="white", edgecolor=c, s=110, zorder=3, lw=2.2)
+    ax.scatter(r.now, i, color=c, s=110, zorder=4)
     for x, v, bold in [(9.6, r.now, True), (11.4, r.now - r.rookie, True), (12.9, r.off, False), (14.4, r.dfn, False)]:
-        ax.text(x, i, f"{v:+.1f}", va="center", ha="right", fontsize=9,
+        ax.text(x, i, f"{v:+.1f}", va="center", ha="right", fontsize=10.5,
                 color=(GREEN if v > 0 else RED) if bold else "#333333", fontweight="bold" if bold else "normal")
-    ax.text(14.9, i, r.seasons.replace(" + ", ", "), va="center", fontsize=6.8, color=GREY)
+    ax.text(14.9, i, r.seasons.replace(" + ", ", "), va="center", fontsize=8, color=GREY)
 n = len(t)
-ax.set_yticks(range(n), [f"{r.name} ({r.year})" for r in t.itertuples()], fontsize=9.5)
+ax.set_yticks(range(n), [f"{r.name} ({r.year})" for r in t.itertuples()], fontsize=11)
 ax.axvline(0, color="#333333", lw=0.9)
 ax.axvspan(8.6, 17.4, color="#f6f8fa", zorder=0)
 for x, h, ha in [(9.6, "Now", "right"), (11.4, "vs rookie", "right"), (12.9, "Off", "right"),
@@ -97,15 +97,15 @@ ax.set_xlim(-5, 17.4)
 ax.set_ylim(-0.7, n + 0.1)
 ax.set_xticks(range(-4, 9, 2))
 ax.set_xlabel("Points added per 100 possessions vs. an average player: mean of LEBRON and DARKO + 3-point bonus\n"
-              "○ rookie year  →  now (average of the two most recent seasons, 2026-27 included as a preview)")
-ax.set_title("#1 picks drafted 2015-2023: rookie year vs. now", loc="left", fontsize=13, fontweight="bold")
+              "○ rookie year   ● now (average of the two most recent seasons, 2026-27 included as a preview)")
+ax.set_title("#1 picks drafted 2015-2023: rookie year vs. now", loc="left", fontsize=15, fontweight="bold")
 ax.grid(axis="x", alpha=0.3)
 ax.spines[["top", "right", "left"]].set_visible(False)
 ax.tick_params(axis="y", length=0)
 fig.text(0.01, 0.012, "Green: improved and above average now. Red: declined, or still below average. Seasons under "
          f"{MIN_MINUTES} minutes skipped. 3-point bonus: each three above the league rate counts 3.5 points.\n"
-         "★ 2026-27 is a season in progress (preview) and will change. Sources: BBall Index LEBRON, DARKO DPM "
-         "(darko.app), NBA box scores. As of Dec 9, 2026.", fontsize=6.6, color="#666666")
+         "2026-27 is a season in progress (preview) and will change. Sources: BBall Index LEBRON, DARKO DPM "
+         "(darko.app), NBA box scores. As of Dec 9, 2026.", fontsize=8, color="#666666")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(f"{out_dir}/first-picks-evolution.svg")
 fig.savefig(f"{out_dir}/first-picks-evolution.png")
