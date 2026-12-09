@@ -8,7 +8,7 @@
 
 ## #1 picks drafted 2015-2023: rookie year vs. now
 
-Each line goes from a player's rookie year (hollow dot) to **now** (filled dot), the average of his two most recent seasons. When the two dots touch, the player barely changed: Deandre Ayton moved only +0.1. The 2026-27 season in progress counts as a preview, so for most players "now" is 2025-26 plus 2026-27 so far.
+Each line goes from a player's rookie year (hollow dot) to **now** (filled dot), the average of his two most recent seasons. The 2026-27 season in progress counts as a preview, so for most players "now" is 2025-26 plus 2026-27 so far.
 
 The rating is the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3.
 
@@ -20,6 +20,8 @@ The rating is the mean of two all-in-one metrics, [LEBRON](https://www.bball-ind
 - **Anthony Edwards** is at +4.4, but the two metrics disagree: DARKO puts him much higher than LEBRON.
 
 ![#1 picks drafted 2015-2023: rookie year vs. now](docs/first-picks-evolution.svg)
+
+*Deandre Ayton's two dots almost touch because he barely changed: -1.8 as a rookie, -1.6 now (+0.1 after rounding).*
 
 How it is calculated: a season counts only with 250+ regular-season minutes, including 2026-27. Edwards (4 games) and Banchero (2 games) have not played enough this season, so their "now" uses their last two completed seasons. Simmons and Fultz are not playing in 2026-27. Simmons missed his first season, so his rookie year is 2017-18. DARKO values are each player's rating at the end of the season, or the latest rating for 2026-27. 3-point bonus = 0.5 × (player's threes per 48 minutes − league threes per 48 minutes), using 48 minutes as a stand-in for 100 possessions. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_2015_2023.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/arrow_chart.py). Data as of December 9, 2026.
 
