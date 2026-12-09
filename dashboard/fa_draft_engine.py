@@ -222,7 +222,11 @@ class FADraft:
     def pick_price(self) -> pd.DataFrame:
         """Average price of a pick per round — sum of the player value on the OTHER
         side of proposals involving a pick (ano_pick/rodada_pick filled in)."""
-        t = self.eng._csv("fantasy_trades.csv")
+        try:
+            t = self.eng._csv("fantasy_trades.csv")
+        except FileNotFoundError:
+            # The public demo has no trade history to estimate prices from.
+            return pd.DataFrame(columns=["round", "avg_price_M", "n"])
         props_with_pick = t[t["rodada_pick"].map(_f) > 0]["codigo_proposta"].unique()
         rows = []
         for pid in props_with_pick:
