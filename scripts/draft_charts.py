@@ -4,9 +4,9 @@ Usage: python draft_charts.py OUT_DIR PLAYOFF_CSV[,PLAYOFF_CSV...] BOX_CSV...
 Data: NocturneBear/NBA-Data-2010-2024 (MIT) for 2010-11 to 2023-24;
 NBA Stats league game logs (scripts/fetch_recent_seasons.py) for 2024-25 and 2025-26.
 
-1. Dumbbell: each #1 pick's rookie plus-minus vs. the average of later seasons.
-2. Line: bottom-5 teams (best lottery odds) that reached the playoffs within
-   three seasons vs. those that did not, by average win percentage.
+Line chart: bottom-5 teams (best lottery odds) that reached the playoffs within
+three seasons vs. those that did not, by average win percentage.
+The #1 pick chart lives in scripts/lebron_chart.py.
 """
 import sys
 import pandas as pd
@@ -22,65 +22,6 @@ box = pd.concat(pd.read_csv(f, usecols=["season_year", "gameId", "teamTricode", 
                                          "minutes", "points", "plusMinusPoints"]) for f in box_files)
 RENAMED = {"NOH": "NOP", "NJN": "BKN"}  # same franchise, new code
 box["teamTricode"] = box.teamTricode.replace(RENAMED)
-
-# ---------- 1. Dumbbell: rookie vs. later seasons ----------
-FIRST_PICKS = {
-    2010: "John Wall", 2011: "Kyrie Irving", 2012: "Anthony Davis", 2013: "Anthony Bennett",
-    2014: "Andrew Wiggins", 2015: "Karl-Anthony Towns", 2016: "Ben Simmons", 2017: "Markelle Fultz",
-    2018: "Deandre Ayton", 2019: "Zion Williamson", 2020: "Anthony Edwards",
-    2021: "Cade Cunningham", 2022: "Paolo Banchero", 2023: "Victor Wembanyama",
-    2024: "Zaccharie Risacher", 2025: "Cooper Flagg",
-}
-played = box[box.personName.isin(FIRST_PICKS.values()) & box.minutes.notna()
-             & (box.minutes.astype(str).str.strip() != "")]
-season = played.groupby(["personName", "season_year"]).agg(
-    games=("plusMinusPoints", "size"), pm=("plusMinusPoints", "mean")).reset_index()
-season = season[season.games >= 10]
-season["season_no"] = season.groupby("personName").season_year.rank(method="dense").astype(int)
-season.to_csv(f"{out_dir}/first_picks_plus_minus.csv", index=False)
-
-rows = []
-for year, name in FIRST_PICKS.items():
-    d = season[season.personName == name].sort_values("season_no")
-    later = d[d.season_no > 1]
-    rows.append(dict(name=name, year=year, rookie=d.pm.iloc[0], later=later.pm.mean() if len(later) else None,
-                     seasons=len(d)))
-dumb = pd.DataFrame(rows)
-mature = dumb[dumb.seasons >= 4].assign(change=lambda x: x.later - x.rookie).sort_values("change")
-young = dumb[dumb.seasons < 4]
-
-fig, ax = plt.subplots(figsize=(10, 6.4), dpi=150)
-labels = []
-for i, r in enumerate(list(young.itertuples()) + list(mature.itertuples())):
-    is_young = r.seasons < 4
-    if is_young:
-        ax.scatter(r.rookie, i, color=GREY, s=60, zorder=3)
-        if pd.notna(r.later):
-            ax.annotate("", (r.later, i), (r.rookie, i), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.6))
-        labels.append(f"{r.name} ({r.year}) – still developing")
-        continue
-    c = GREEN if r.later > r.rookie else RED
-    ax.annotate("", (r.later, i), (r.rookie, i), arrowprops=dict(arrowstyle="-|>", color=c, lw=2.4, mutation_scale=16))
-    ax.scatter(r.rookie, i, color="white", edgecolor=c, s=60, zorder=3, lw=2)
-    ax.text(r.later + (0.25 if r.later > r.rookie else -0.25), i, f"{r.later:+.1f}", va="center",
-            ha="left" if r.later > r.rookie else "right", fontsize=8, color=c, fontweight="bold")
-    labels.append(f"{r.name} ({r.year})")
-ax.set_yticks(range(len(labels)), labels, fontsize=9)
-ax.axvline(0, color="#333333", lw=0.9)
-ax.text(0.15, len(labels) - 0.4, "team better with him on court →", fontsize=8, color="#555555")
-ax.text(-0.15, len(labels) - 0.4, "← team worse", fontsize=8, color="#555555", ha="right")
-ax.set_ylim(-0.7, len(labels))
-ax.set_xlabel("Average plus-minus per game  (○ rookie year  →  average of later seasons)")
-ax.set_title("Did #1 overall picks get better after their rookie year?", loc="left", fontsize=13, fontweight="bold")
-ax.grid(axis="x", alpha=0.3)
-ax.spines[["top", "right", "left"]].set_visible(False)
-ax.tick_params(axis="y", length=0)
-fig.text(0.01, 0.01, "Green: improved. Red: declined. Grey: fewer than 4 seasons in the data (through 2025-26). "
-         "Seasons with fewer than 10 games are skipped. " + SOURCE, fontsize=6.5, color="#666666")
-fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig(f"{out_dir}/first-picks-evolution.svg")
-fig.savefig(f"{out_dir}/first-picks-evolution.png")
-print(dumb.round(1).to_string())
 
 # ---------- 2. Line: bottom-5 teams, playoffs within 3 seasons or not ----------
 team_pts = box.groupby(["season_year", "gameId", "teamTricode"]).points.sum().reset_index()
