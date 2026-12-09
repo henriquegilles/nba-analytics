@@ -2,7 +2,9 @@
 
 [![dbt and dashboard checks](https://github.com/henriquegilles/NBA_Analisys/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquegilles/NBA_Analisys/actions/workflows/ci.yml)
 
-**Which draft pick has the most career Win Shares in the demo?** In the [versioned sample](ci/sample_seeds/draft.csv), **David Robinson** leads with **178.7**. The sample is a subset of Basketball Reference records. This ranking describes that subset.
+**Which draft pick has the most career Win Shares in the demo?** In the [versioned sample](ci/sample_seeds/draft.csv), **David Robinson** leads with **178.7**. The sample is a subset of Basketball Reference records. 
+
+![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
 ```sql
 select player_name, draft_year, win_shares
@@ -12,7 +14,7 @@ order by win_shares desc, draft_year, pick
 limit 1;
 ```
 
-Basketball Reference ? Python ingestion ? PostgreSQL ? dbt models and tests ? Streamlit fantasy dashboard. Dagster handles scheduled orchestration.
+Python collects Basketball Reference data, dbt builds and tests the PostgreSQL models, and Streamlit serves the fantasy dashboard. Dagster handles scheduled orchestration.
 
 ## Run the demo
 
