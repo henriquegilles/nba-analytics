@@ -144,7 +144,10 @@ class Engine:
         ov = (ov.sort_values("date_confirmed")
                 .drop_duplicates("key", keep="last"))
         team_map = dict(zip(ov["key"], ov["nba_team_new"]))
-        known = set(self.stats["Team"].dropna()) | {"FA"}
+        # A sample of players need not contain all 30 franchises.
+        bbr_aliases = {"BKN": "BRK", "CHA": "CHO", "PHX": "PHO"}
+        teams = self._csv("team_info.csv")["abbreviation"].replace(bbr_aliases)
+        known = set(teams) | {"FA"}
         unknown = set(team_map.values()) - known
         if unknown:
             raise ValueError(f"nba_context_overrides.csv: team(s) outside the BBR "
