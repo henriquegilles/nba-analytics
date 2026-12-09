@@ -6,13 +6,11 @@
 
 ![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
-```sql
-select player_name, draft_year, win_shares
-from analytics_marts.fct_draft_class
-where win_shares is not null
-order by win_shares desc, draft_year, pick
-limit 1;
-```
+## When is it fair to evaluate a draft class?
+
+Suppose a rookie has played one season. Counting that pick as a miss would lower the class's three-season success rate before anyone in it had a chance to play three seasons. I include a class in that comparison starting on July 1 of its third year after the draft, using the date the stats were collected. If an older file has no collection date, its picks stay out of the comparison.
+
+A player can reach the milestone before the whole class is eligible. The [draft model](dbt/models/marts/facts/fct_draft_class.sql) keeps those two facts separate. The [regression test](dbt/models/marts/draft_outcome_unit_tests.yml) covers a rookie, a mature class, an early success and an undated record.
 
 Python collects Basketball Reference data, dbt builds and tests the PostgreSQL models, and Streamlit serves the fantasy dashboard. Dagster handles scheduled orchestration.
 
@@ -28,10 +26,9 @@ make dashboard
 
 Open http://localhost:8501. The demo loads checked-in samples without running the scrapers. Use a fresh checkout and a dedicated local database.
 
-## Two modeling decisions
+## Handling traded players
 
 - **Trades:** a player can have team rows and a season total. [Season totals](dbt/models/intermediate/int_player_stats__season_totals.sql) shows how the warehouse avoids counting both.
-- **Draft outcomes:** compare three-season hit rates only for classes with a full observation window. Filter on `cohort_eligible is true`. Legacy files without a collection date have unknown eligibility.
 
 ## Explore
 
