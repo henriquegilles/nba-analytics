@@ -2,9 +2,9 @@
 
 [![dbt and dashboard checks](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml)
 
-**Which draft pick has the most career Win Shares in the demo?** In the [versioned sample](ci/sample_seeds/draft.csv), **David Robinson** leads with **178.7**. The sample is a subset of Basketball Reference records. 
+**Which draft pick has the most career Win Shares in the demo?** The [versioned sample](ci/sample_seeds/draft.csv) holds the full 1987 draft and the first 39 picks of 1988, taken from Basketball Reference. **David Robinson**, the #1 pick in 1987, leads with **178.7** Win Shares. Reggie Miller, picked 11th in the same draft, is right behind at 174.4. [Chart script](scripts/draft_sample_chart.py).
 
-![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
+![Top five career Win Shares in the demo sample, 1987 draft and first 39 picks of 1988](docs/draft-sample.svg)
 
 ## #1 picks drafted 2015-2023: rookie year vs. now
 
