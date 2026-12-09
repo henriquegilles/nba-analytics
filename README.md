@@ -8,7 +8,7 @@
 
 ## #1 picks drafted 2015-2023: rookie year vs. now
 
-Each arrow goes from a player's rookie year to **now**, the average of his two most recent seasons. The 2026-27 season in progress counts as a preview, so for most players "now" is 2025-26 plus 2026-27 so far.
+Each line goes from a player's rookie year (hollow dot) to **now** (filled dot), the average of his two most recent seasons. When the two dots touch, the player barely changed: Deandre Ayton moved only +0.1. The 2026-27 season in progress counts as a preview, so for most players "now" is 2025-26 plus 2026-27 so far.
 
 The rating is the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3.
 
