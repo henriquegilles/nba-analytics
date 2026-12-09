@@ -1,8 +1,7 @@
 -- fct_draft_class
 -- Grain: one row per draft pick (draft_year × pick).
 -- Immutable pick metadata + career stats snapshot (as of the last scrape).
--- career_stats_as_of marks when the career numbers were loaded — they update
--- each time the draft scraper runs and dbt is rebuilt.
+-- career_stats_as_of is the source observation date, when available.
 
 with draft as (
     select * from {{ ref('stg_bbr__draft') }}
@@ -52,11 +51,13 @@ final as (
         d.bpm,
         d.vorp,
 
-        -- Snapshot timestamp — career stats are point-in-time, not immutable
-        current_date::date as career_stats_as_of,
-
-        -- Derived: did the pick pan out? (simple proxy: ≥3 seasons played)
-        case when coalesce(d.career_seasons, 0) >= 3 then true else false end as reached_3_seasons
+        d.collected_on as career_stats_as_of,
+        -- July 1 after the third season is the cohort evaluation cutoff.
+        d.collected_on >= make_date(d.draft_year + 3, 7, 1) as cohort_eligible,
+        case
+            when d.career_seasons >= 3 then true
+            when d.collected_on >= make_date(d.draft_year + 3, 7, 1) then false
+        end as reached_3_seasons
 
     from draft d
     left join dim_player dp on lower(trim(d.player_name)) = lower(trim(dp.player_name))
