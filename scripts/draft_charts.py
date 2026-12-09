@@ -1,7 +1,8 @@
 ﻿"""Draft charts for the README.
 
-Usage: python draft_charts.py OUT_DIR PLAYOFF_CSV BOX1 BOX2 BOX3
-Data: NocturneBear/NBA-Data-2010-2024 (MIT).
+Usage: python draft_charts.py OUT_DIR PLAYOFF_CSV[,PLAYOFF_CSV...] BOX_CSV...
+Data: NocturneBear/NBA-Data-2010-2024 (MIT) for 2010-11 to 2023-24;
+NBA Stats league game logs (scripts/fetch_recent_seasons.py) for 2024-25 and 2025-26.
 
 1. Dumbbell: each #1 pick's rookie plus-minus vs. the average of later seasons.
 2. Line: bottom-5 teams (best lottery odds) that reached the playoffs within
@@ -14,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 out_dir, playoff_csv, box_files = sys.argv[1], sys.argv[2], sys.argv[3:]
-SOURCE = "Source: NocturneBear/NBA-Data-2010-2024 (MIT), regular season."
+SOURCE = "Sources: NocturneBear/NBA-Data-2010-2024 (MIT), NBA Stats."
 GREEN, RED, GREY = "#1a7f37", "#cf222e", "#9a9a9a"
 
 box = pd.concat(pd.read_csv(f, usecols=["season_year", "gameId", "teamTricode", "personName",
@@ -28,6 +29,7 @@ FIRST_PICKS = {
     2014: "Andrew Wiggins", 2015: "Karl-Anthony Towns", 2016: "Ben Simmons", 2017: "Markelle Fultz",
     2018: "Deandre Ayton", 2019: "Zion Williamson", 2020: "Anthony Edwards",
     2021: "Cade Cunningham", 2022: "Paolo Banchero", 2023: "Victor Wembanyama",
+    2024: "Zaccharie Risacher", 2025: "Cooper Flagg",
 }
 played = box[box.personName.isin(FIRST_PICKS.values()) & box.minutes.notna()
              & (box.minutes.astype(str).str.strip() != "")]
@@ -73,7 +75,7 @@ ax.set_title("Did #1 overall picks get better after their rookie year?", loc="le
 ax.grid(axis="x", alpha=0.3)
 ax.spines[["top", "right", "left"]].set_visible(False)
 ax.tick_params(axis="y", length=0)
-fig.text(0.01, 0.01, "Green: improved. Red: declined. Grey: fewer than 4 seasons in the data (through 2023-24). "
+fig.text(0.01, 0.01, "Green: improved. Red: declined. Grey: fewer than 4 seasons in the data (through 2025-26). "
          "Seasons with fewer than 10 games are skipped. " + SOURCE, fontsize=6.5, color="#666666")
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 fig.savefig(f"{out_dir}/first-picks-evolution.svg")
@@ -91,7 +93,7 @@ seasons = sorted(rec.season_year.unique())
 idx = {s: i for i, s in enumerate(seasons)}
 rec["s"] = rec.season_year.map(idx)
 
-po = pd.read_csv(playoff_csv, usecols=["season_year", "gameId", "teamTricode"])
+po = pd.concat(pd.read_csv(f, usecols=["season_year", "gameId", "teamTricode"]) for f in playoff_csv.split(","))
 po = po[po.gameId.astype(str).str.lstrip("0").str.startswith("4")]  # playoff round only, no play-in
 po["teamTricode"] = po.teamTricode.replace(RENAMED)
 po = po[["season_year", "teamTricode"]].drop_duplicates()
