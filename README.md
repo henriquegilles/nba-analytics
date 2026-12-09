@@ -2,6 +2,10 @@
 
 [![dbt and dashboard checks](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/henriquegilles/nba-analytics/actions/workflows/ci.yml)
 
+An end-to-end NBA data pipeline: Python scrapers collect Basketball Reference data, dbt builds and tests dimensional models in PostgreSQL, Dagster schedules the runs and a Streamlit dashboard serves a fantasy basketball engine. The charts below come from the pipeline's demo sample and from public box scores.
+
+**Stack:** Python · PostgreSQL · dbt Core · Dagster · Streamlit · GitHub Actions
+
 **Which draft pick has the most career Win Shares in the demo?** The [versioned sample](ci/sample_seeds/draft.csv) holds the full 1987 draft and the first 39 picks of 1988, taken from Basketball Reference. **David Robinson**, the #1 pick in 1987, leads with **178.7** Win Shares. Reggie Miller, picked 11th in the same draft, is right behind at 174.4. [Chart script](scripts/draft_sample_chart.py).
 
 ![Top five career Win Shares in the demo sample, 1987 draft and first 39 picks of 1988](docs/draft-sample.svg)
@@ -33,13 +37,17 @@ I followed the five worst records of each season from 2010-11 to 2022-23, the te
 
 The chart shows the outcome, not the cause: it does not separate the draft from trades, free agency or coaching. Data: regular-season and playoff box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT) through 2023-24, and NBA Stats game logs for 2024-25 and 2025-26, downloaded with [this script](scripts/fetch_recent_seasons.py). Play-in games do not count as playoffs. The [chart script](scripts/draft_charts.py) also writes the [team trajectories](docs/bottom5_trajectories.csv).
 
-## When is it fair to evaluate a draft class?
+## Engineering decisions
+
+### When is it fair to evaluate a draft class?
 
 Suppose a rookie has played one season. Counting that pick as a miss would lower the class's three-season success rate before anyone in it had a chance to play three seasons. I include a class in that comparison starting on July 1 of its third year after the draft, using the date the stats were collected. If an older file has no collection date, its picks stay out of the comparison.
 
 A player can reach the milestone before the whole class is eligible. The [draft model](dbt/models/marts/facts/fct_draft_class.sql) keeps those two facts separate. The [regression test](dbt/models/marts/draft_outcome_unit_tests.yml) covers a rookie, a mature class, an early success and an undated record.
 
-Python collects Basketball Reference data, dbt builds and tests the PostgreSQL models, and Streamlit serves the fantasy dashboard. Dagster handles scheduled orchestration.
+### Traded players
+
+A traded player has one row per team plus a season-total row. Summing every row would count his season twice. [Season totals](dbt/models/intermediate/int_player_stats__season_totals.sql) keeps one row per player and season.
 
 ## Run the demo
 
@@ -53,13 +61,10 @@ make dashboard
 
 Open http://localhost:8501. The demo loads checked-in samples without running the scrapers. Use a fresh checkout and a dedicated local database.
 
-## Handling traded players
-
-- **Trades:** a player can have team rows and a season total. [Season totals](dbt/models/intermediate/int_player_stats__season_totals.sql) shows how the warehouse avoids counting both.
-
 ## Explore
 
 - [Data model and table grains](docs/data_model.md)
 - [Sources, setup, orchestration and example queries](docs/pipeline-guide.md)
 - [Fantasy dashboard and valuation rules](docs/fantasy_engine.md)
 - [Engineering decisions and fixes](docs/decisions.md)
+- [How to rebuild the charts](scripts/README.md)
