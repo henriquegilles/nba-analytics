@@ -28,6 +28,9 @@ cleaned as (
         nullif(trim("bbr_id"::text),     '')                     as nba_bbr_id,
         nullif(trim("college"),          '')                     as college,
 
+        -- Older CSVs have no collection date. Preserve that uncertainty.
+        nullif(to_jsonb(valid)->>'collected_on', '')::date as collected_on,
+
         -- Career volume
         nullif(trim("career_years"::text), '')::integer         as career_seasons,
         nullif(trim("career_games"::text), '')::integer         as career_games,
