@@ -57,3 +57,6 @@ GEMINI.md
 *.exe
 *.dll
 *.pyd
+
+# Chart previews (only the SVGs are committed)
+docs/*.png
