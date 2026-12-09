@@ -1,4 +1,4 @@
-"""Download player game logs from NBA Stats in the columns draft_charts.py uses.
+﻿"""Download player game logs from NBA Stats in the columns draft_charts.py uses.
 
 Usage: python fetch_recent_seasons.py OUT_DIR 2024-25 2025-26
 Writes OUT_DIR/recent_regular_season.csv and OUT_DIR/recent_playoffs.csv.
@@ -11,7 +11,8 @@ from nba_api.stats.endpoints import leaguegamelog
 
 out_dir, seasons = sys.argv[1], sys.argv[2:]
 COLUMNS = {"GAME_ID": "gameId", "TEAM_ABBREVIATION": "teamTricode", "PLAYER_NAME": "personName",
-           "MIN": "minutes", "PTS": "points", "PLUS_MINUS": "plusMinusPoints"}
+           "MIN": "minutes", "PTS": "points", "PLUS_MINUS": "plusMinusPoints",
+           "FG3M": "threePointersMade"}
 
 for season_type, name in [("Regular Season", "recent_regular_season"), ("Playoffs", "recent_playoffs")]:
     parts = []
