@@ -8,16 +8,16 @@
 
 ## How did each #1 pick evolve, season by season?
 
-Each point is one season: the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/). Both estimate how many points per 100 possessions a player adds compared with an average player. Above the grey line means better than average.
+Each point is one season: the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3. Shooters gain, non-shooters lose. The dashed line shows each player without the bonus. Above the grey line means better than average.
 
-- **Victor Wembanyama** rose every season: +4.2, +4.3, +6.9. **Preview:** after 23 games of 2026-27 he is at +7.9. This covers part of the season and will change.
-- **Cade Cunningham** took the longest route: below average for three seasons, then +1.5 and +4.6.
-- **Ben Simmons** was at his best as a rookie (+1.9, in 2017-18 after missing his first season) and finished at -0.6.
-- **John Wall** peaked in his eighth season (+3.9) and ended at -2.4 after injuries.
+- **Anthony Edwards** gains the most from the bonus: +4.8 in 2024-25, against +3.5 without it.
+- **Victor Wembanyama** rose every season: +4.4, +5.2, +7.2. **Preview:** after 23 games of 2026-27 he is at +8.3. This covers part of the season and will change.
+- **Ben Simmons** and **Deandre Ayton** lose the most, about 1.2 points a season, because they rarely shoot threes. Simmons goes from +0.9 as a rookie to -1.9 in 2024-25.
+- **Cade Cunningham** took the longest route: below average for two seasons, then up to +4.7.
 
-![Season-by-season impact of each #1 overall pick, consensus of LEBRON and DARKO](docs/first-picks-by-season.svg)
+![Season-by-season impact of each #1 overall pick, with extra weight on threes](docs/first-picks-by-season.svg)
 
-How it is calculated: a season counts only with 250+ regular-season minutes. LEBRON starts in 2013-14, so earlier seasons use DARKO alone. DARKO values are each player's rating at the end of the season. The metrics sometimes disagree: for Anthony Edwards' last two seasons DARKO gives +4.7 and LEBRON +1.7. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_consensus.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/yearly_chart.py). Data as of December 9, 2026.
+How it is calculated: bonus = 0.5 × (player's threes per 48 minutes − league threes per 48 minutes), using 48 minutes as a stand-in for 100 possessions. The 0.5 weight is my choice and can be changed in the script. A season counts only with 250+ regular-season minutes. LEBRON starts in 2013-14, so earlier seasons use DARKO alone. DARKO values are each player's rating at the end of the season. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_three_weighted.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/yearly_chart.py). Data as of December 9, 2026.
 
 ## Does a high pick turn a bad team around?
 
