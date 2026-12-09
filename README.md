@@ -6,15 +6,17 @@
 
 ![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
-## Did #1 picks get better after their rookie year?
+## Where are the #1 picks now, compared with their rookie year?
 
-[LEBRON](https://www.bball-index.com/lebron-database/) estimates how many points per 100 possessions a player adds compared with an average player, on offense and defense. Unlike raw plus-minus, it adjusts for teammates and opponents. Ten of the eleven #1 picks with at least three complete seasons improved after their rookie year. Ben Simmons is the exception: +2.2 as a rookie, +1.0 afterwards.
+Each season's value is the mean of two all-in-one metrics: [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/). Both estimate how many points per 100 possessions a player adds compared with an average player, and both split offense from defense. Using two metrics shows where they disagree. The largest gap is Anthony Edwards: DARKO puts his last two seasons at +4.7, LEBRON at +1.7, mostly because LEBRON rates his defense lower.
 
-Victor Wembanyama went from +3.4 as a rookie to +5.5 on average, with +7.7 in 2025-26. **Preview:** after 23 games of 2026-27 he is at +8.7, the best mark in the league so far. That number covers part of the season and will change.
+Ben Simmons is the clearest decline: +1.9 in his rookie year (2017-18, after missing his first season) and +0.3 over his last two. Cade Cunningham made the biggest jump, from -1.4 to +3.1. Anthony Bennett improved slightly but stayed below average before leaving the NBA in 2017.
 
-![Rookie LEBRON vs. average of later seasons for each #1 overall pick since 2013](docs/first-picks-evolution.svg)
+**Preview:** after 23 games of 2026-27, Victor Wembanyama is at +7.9, above his +5.6 for the last two complete seasons. This covers part of the season and will change.
 
-The free LEBRON ratings start in 2013-14, so the 2010-2012 #1 picks are not in this chart. Seasons under 250 minutes are skipped. [Data used](docs/first_picks_lebron.csv) · [chart script](scripts/lebron_chart.py). Source: BBall Index, as of December 9, 2026.
+![#1 overall picks: rookie year vs. last two seasons, consensus of LEBRON and DARKO](docs/first-picks-evolution.svg)
+
+How it is calculated: a season counts only with 250+ regular-season minutes. LEBRON starts in 2013-14, so Wall, Irving and Davis use DARKO alone. DARKO values are each player's rating at the end of the season. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_consensus.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/consensus_chart.py). Data as of December 9, 2026.
 
 ## Does a high pick turn a bad team around?
 
