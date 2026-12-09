@@ -8,11 +8,11 @@
 
 ## How did #1 picks evolve after their rookie year?
 
-Anthony Davis scored 13.5 points per game as a rookie and peaked at 28.1 in his fifth season. Ben Simmons went the other way: 16.9 in his second season, 6.1 by his sixth. Each line is one #1 overall pick from 2010 to 2023, aligned by season in the league instead of calendar year.
+Plus-minus is the score difference while a player is on the court. Most #1 picks start below zero: they join the worst team in the league. Anthony Edwards went from -3.2 per game as a rookie to +5.5 in his fourth season. Ben Simmons started at +4.8 and was at -2.5 by his sixth. Each line is one #1 overall pick from 2010 to 2023, aligned by season in the league instead of calendar year.
 
-![Points per game of #1 overall picks by season since their rookie year](docs/first-picks-evolution.svg)
+![Average plus-minus per game of #1 overall picks by season since their rookie year](docs/first-picks-evolution.svg)
 
-Data: regular-season box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT). The [chart script](scripts/rookie_chart.py) also writes the [per-season table](docs/first_picks_ppg.csv). Seasons with fewer than 10 games are skipped, so an injury year does not count as a season.
+Plus-minus also reflects teammates and opponents, so a jump often follows a better roster. Data: regular-season box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT). The [chart script](scripts/rookie_chart.py) also writes the [per-season table](docs/first_picks_plus_minus.csv). Seasons with fewer than 10 games are skipped, so an injury year does not count as a season.
 
 ## When is it fair to evaluate a draft class?
 

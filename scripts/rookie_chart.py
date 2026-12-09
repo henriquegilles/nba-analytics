@@ -1,4 +1,4 @@
-"""Points per game of each #1 overall pick, by season since the rookie year.
+﻿"""Average plus-minus per game of each #1 overall pick, by season since the rookie year.
 
 Usage: python rookie_chart.py OUT_DIR box1.csv box2.csv box3.csv
 Data: NocturneBear/NBA-Data-2010-2024 (MIT), regular-season box scores.
@@ -18,14 +18,14 @@ FIRST_PICKS = {  # draft year -> #1 overall pick
 HIGHLIGHT = {"Anthony Davis", "Karl-Anthony Towns", "Anthony Edwards", "Victor Wembanyama", "Ben Simmons"}
 
 out_dir, files = sys.argv[1], sys.argv[2:]
-cols = ["season_year", "personName", "minutes", "points"]
+cols = ["season_year", "personName", "minutes", "plusMinusPoints"]
 df = pd.concat(pd.read_csv(f, usecols=cols) for f in files)
 df = df[df.personName.isin(FIRST_PICKS.values()) & df.minutes.notna() & (df.minutes.astype(str).str.strip() != "")]
 
-per_season = df.groupby(["personName", "season_year"]).agg(games=("points", "size"), ppg=("points", "mean")).reset_index()
+per_season = df.groupby(["personName", "season_year"]).agg(games=("plusMinusPoints", "size"), ppg=("plusMinusPoints", "mean")).reset_index()
 per_season = per_season[per_season.games >= 10]  # ignore near-empty seasons
 per_season["season_no"] = per_season.groupby("personName").season_year.rank(method="dense").astype(int)
-per_season.to_csv(f"{out_dir}/first_picks_ppg.csv", index=False)
+per_season.to_csv(f"{out_dir}/first_picks_plus_minus.csv", index=False)
 
 fig, ax = plt.subplots(figsize=(10, 5.6), dpi=150)
 palette = ["#1d428a", "#c8102e", "#f58426", "#007a33", "#5a2d81"]
@@ -43,9 +43,10 @@ for year, name in FIRST_PICKS.items():
                 textcoords="offset points", va="center", fontsize=8,
                 color=color_of.get(name, "#888888"), fontweight="bold" if hi else "normal")
 
-ax.set_title("How #1 overall picks evolved after their rookie season (2010–2024)", loc="left", fontsize=13, fontweight="bold")
+ax.set_title("#1 overall picks: average plus-minus per game by season (2010–2024)", loc="left", fontsize=13, fontweight="bold")
 ax.set_xlabel("Season in the NBA (1 = rookie year)")
-ax.set_ylabel("Points per game")
+ax.set_ylabel("Average plus-minus per game")
+ax.axhline(0, color="#333333", lw=0.8)
 ax.set_xticks(range(1, int(per_season.season_no.max()) + 1))
 ax.grid(axis="y", alpha=0.3)
 ax.spines[["top", "right"]].set_visible(False)
