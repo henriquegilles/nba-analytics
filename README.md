@@ -8,9 +8,13 @@
 
 ## Did #1 picks get better after their rookie year?
 
-Plus-minus is the score difference while a player is on the court. Most #1 picks start below zero because they join one of the worst teams. Nine of the thirteen picks with at least four seasons improved after their rookie year. Anthony Edwards went from -3.2 per game to +3.1 on average. Ben Simmons is the clearest exception: +4.8 as a rookie, +0.9 afterwards.
+[LEBRON](https://www.bball-index.com/lebron-database/) estimates how many points per 100 possessions a player adds compared with an average player, on offense and defense. Unlike raw plus-minus, it adjusts for teammates and opponents. Ten of the eleven #1 picks with at least three complete seasons improved after their rookie year. Ben Simmons is the exception: +2.2 as a rookie, +1.0 afterwards.
 
-![Rookie plus-minus vs. average of later seasons for each #1 overall pick](docs/first-picks-evolution.svg)
+Victor Wembanyama went from +3.4 as a rookie to +5.5 on average, with +7.7 in 2025-26. **Preview:** after 23 games of 2026-27 he is at +8.7, the best mark in the league so far. That number covers part of the season and will change.
+
+![Rookie LEBRON vs. average of later seasons for each #1 overall pick since 2013](docs/first-picks-evolution.svg)
+
+The free LEBRON ratings start in 2013-14, so the 2010-2012 #1 picks are not in this chart. Seasons under 250 minutes are skipped. [Data used](docs/first_picks_lebron.csv) · [chart script](scripts/lebron_chart.py). Source: BBall Index, as of December 9, 2026.
 
 ## Does a high pick turn a bad team around?
 
@@ -18,7 +22,7 @@ I followed the five worst records of each season from 2010-11 to 2022-23, the te
 
 ![Win percentage of bottom-5 teams over the next three seasons, split by playoff outcome](docs/bottom5-playoffs.svg)
 
-The chart shows the outcome, not the cause: it does not separate the draft from trades, free agency or coaching. Plus-minus also reflects teammates and opponents. Data: regular-season and playoff box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT) through 2023-24, and NBA Stats game logs for 2024-25 and 2025-26, downloaded with [this script](scripts/fetch_recent_seasons.py). Play-in games do not count as playoffs. The [chart script](scripts/draft_charts.py) also writes the [per-season plus-minus](docs/first_picks_plus_minus.csv) and the [team trajectories](docs/bottom5_trajectories.csv).
+The chart shows the outcome, not the cause: it does not separate the draft from trades, free agency or coaching. Data: regular-season and playoff box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT) through 2023-24, and NBA Stats game logs for 2024-25 and 2025-26, downloaded with [this script](scripts/fetch_recent_seasons.py). Play-in games do not count as playoffs. The [chart script](scripts/draft_charts.py) also writes the [team trajectories](docs/bottom5_trajectories.csv).
 
 ## When is it fair to evaluate a draft class?
 
