@@ -6,20 +6,22 @@
 
 ![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
-## How did each #1 pick evolve, season by season?
+## #1 picks drafted 2015-2023: rookie year vs. now
 
-Each point is one season: the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3. Shooters gain, non-shooters lose. The dashed line shows each player without the bonus. Above the grey line means better than average.
+Each arrow goes from a player's rookie year to **now**, the average of his two most recent seasons. The 2026-27 season in progress counts as a preview, so for most players "now" is 2025-26 plus 2026-27 so far.
 
-**Why weight threes more?** The modern NBA is built around spacing. A player who does not shoot from three lets his defender leave him and help near the basket, so the rest of the lineup faces crowded driving lanes. A non-shooter can expose his team even on nights when his own numbers look fine. The league has moved in this direction: in these box scores, teams made 6.5 threes per game in 2010-11 and 13.3 in 2025-26. The bonus turns that into a judgment call I state openly, separate from LEBRON and DARKO, so anyone can see its effect against the dashed line.
+The rating is the mean of two all-in-one metrics, [LEBRON](https://www.bball-index.com/lebron-database/) (BBall Index) and [DARKO DPM](https://www.darko.app/), plus a **3-point bonus**. Both metrics estimate how many points per 100 possessions a player adds compared with an average player, and they already count a three as 3 points. I add extra weight on top: each made three above the league rate counts 3.5 points instead of 3.
 
-- **Anthony Edwards** gains the most from the bonus: +4.8 in 2024-25, against +3.5 without it.
-- **Victor Wembanyama** rose every season: +4.4, +5.2, +7.2. **Preview:** after 23 games of 2026-27 he is at +8.3. This covers part of the season and will change.
-- **Ben Simmons** and **Deandre Ayton** lose the most, about 1.2 points a season, because they rarely shoot threes. Simmons goes from +0.9 as a rookie to -1.9 in 2024-25.
-- **Cade Cunningham** took the longest route: below average for two seasons, then up to +4.7.
+**Why weight threes more?** The modern NBA is built around spacing. A player who does not shoot from three lets his defender leave him and help near the basket, so the rest of the lineup faces crowded driving lanes. A non-shooter can expose his team even on nights when his own numbers look fine. The league has moved in this direction: in these box scores, teams made 6.5 threes per game in 2010-11 and 13.3 in 2025-26. The bonus is a judgment call I state openly, separate from LEBRON and DARKO.
 
-![Season-by-season impact of each #1 overall pick, with extra weight on threes](docs/first-picks-by-season.svg)
+- **Victor Wembanyama** went from +4.4 as a rookie to +7.7 now. **Preview:** +8.3 after 23 games of 2026-27. This covers part of the season and will change.
+- **Cade Cunningham** made the biggest jump, from -1.3 to +3.9.
+- **Ben Simmons** is the clearest decline, from +0.9 to -1.0. His defense stays positive (+1.7), but his offense is at -2.7.
+- **Anthony Edwards** is at +4.4, but the two metrics disagree: DARKO puts him much higher than LEBRON.
 
-How it is calculated: bonus = 0.5 × (player's threes per 48 minutes − league threes per 48 minutes), using 48 minutes as a stand-in for 100 possessions. The 0.5 weight is my choice and can be changed in the script. A season counts only with 250+ regular-season minutes. LEBRON starts in 2013-14, so earlier seasons use DARKO alone. DARKO values are each player's rating at the end of the season. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_three_weighted.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/yearly_chart.py). Data as of December 9, 2026.
+![#1 picks drafted 2015-2023: rookie year vs. now](docs/first-picks-evolution.svg)
+
+How it is calculated: a season counts only with 250+ regular-season minutes, including 2026-27. Edwards (4 games) and Banchero (2 games) have not played enough this season, so their "now" uses their last two completed seasons. Simmons and Fultz are not playing in 2026-27. DARKO values are each player's rating at the end of the season, or the latest rating for 2026-27. 3-point bonus = 0.5 × (player's threes per 48 minutes − league threes per 48 minutes), using 48 minutes as a stand-in for 100 possessions. EPM was considered but left out: its terms do not allow collecting the data with scripts. [Per-season values](docs/first_picks_2015_2023.csv) · [LEBRON data](docs/first_picks_lebron.csv) · [DARKO data](docs/first_picks_darko.csv) · [chart script](scripts/arrow_chart.py). Data as of December 9, 2026.
 
 ## Does a high pick turn a bad team around?
 
