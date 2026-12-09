@@ -6,13 +6,19 @@
 
 ![Top five draft picks by career Win Shares in the demo sample](docs/draft-sample.svg)
 
-## How did #1 picks evolve after their rookie year?
+## Did #1 picks get better after their rookie year?
 
-Plus-minus is the score difference while a player is on the court. Most #1 picks start below zero: they join the worst team in the league. Anthony Edwards went from -3.2 per game as a rookie to +5.5 in his fourth season. Ben Simmons started at +4.8 and was at -2.5 by his sixth. Each line is one #1 overall pick from 2010 to 2023, aligned by season in the league instead of calendar year.
+Plus-minus is the score difference while a player is on the court. Most #1 picks start below zero because they join one of the worst teams. Eight of the eleven picks with at least four seasons improved after their rookie year. Anthony Edwards went from -3.2 per game to +3.1 on average. Ben Simmons is the clearest exception: +4.8 as a rookie, +1.3 afterwards.
 
-![Average plus-minus per game of #1 overall picks by season since their rookie year](docs/first-picks-evolution.svg)
+![Rookie plus-minus vs. average of later seasons for each #1 overall pick](docs/first-picks-evolution.svg)
 
-Plus-minus also reflects teammates and opponents, so a jump often follows a better roster. Data: regular-season box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT). The [chart script](scripts/rookie_chart.py) also writes the [per-season table](docs/first_picks_plus_minus.csv). Seasons with fewer than 10 games are skipped, so an injury year does not count as a season.
+## Does a high pick turn a bad team around?
+
+I followed the five worst records of each season from 2010-11 to 2020-21, the teams with the best lottery odds, for the next three seasons. 39 of the 55 cases reached the playoffs in that window. Both groups started near 27% wins. The teams that made it were winning half their games by the second season. The other 16 were still at 37% three years later.
+
+![Win percentage of bottom-5 teams over the next three seasons, split by playoff outcome](docs/bottom5-playoffs.svg)
+
+The chart shows the outcome, not the cause: it does not separate the draft from trades, free agency or coaching. Plus-minus also reflects teammates and opponents. Data: regular-season and playoff box scores from [NocturneBear/NBA-Data-2010-2024](https://github.com/NocturneBear/NBA-Data-2010-2024) (MIT). Play-in games do not count as playoffs. The [chart script](scripts/draft_charts.py) also writes the [per-season plus-minus](docs/first_picks_plus_minus.csv) and the [team trajectories](docs/bottom5_trajectories.csv).
 
 ## When is it fair to evaluate a draft class?
 
