@@ -19,6 +19,8 @@ Columns scraped per draft class:
     win_shares, ws_per_48, bpm, vorp
 """
 
+from datetime import datetime, timezone
+
 import os
 import re
 import time
@@ -119,7 +121,9 @@ def _parse_draft_page(driver, year: int) -> pd.DataFrame | None:
         print(f"  WARNING: no player rows parsed for {year} — skipping")
         return None
 
-    return pd.DataFrame(rows).reindex(columns=OUTPUT_COLS)
+    frame = pd.DataFrame(rows).reindex(columns=OUTPUT_COLS)
+    frame["collected_on"] = datetime.now(timezone.utc).date().isoformat()
+    return frame
 
 
 def scrape() -> pd.DataFrame:

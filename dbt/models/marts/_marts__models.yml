@@ -361,11 +361,11 @@ models:
       - name: vorp
         description: Career VORP
       - name: career_stats_as_of
-        description: "Date of the last dbt rebuild — marks when the career stats were refreshed"
-        data_tests:
-          - not_null
+        description: Source collection date in UTC. Unknown for legacy files.
+      - name: cohort_eligible
+        description: Whether the whole class has had three seasons of observation, using July 1 as the cutoff.
       - name: reached_3_seasons
-        description: "TRUE if the player completed ≥ 3 NBA seasons"
+        description: True once observed, false for an eligible pick below three seasons, otherwise unknown.
 
   # ── dim_player_contract ────────────────────────────────────────────────────
   - name: dim_player_contract
